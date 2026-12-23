@@ -1,0 +1,5 @@
+body { font-family: sans-serif; text-align: center; background: #1a1a2e; color: white; }
+.card { display: inline-block; padding: 15px; margin: 8px; border-radius: 8px; font-weight: bold; }
+.SSR { background: #f39c12; color: #000; box-shadow: 0 0 15px #f39c12; }
+.SR  { background: #9b59b6; }
+.R   { background: #34495e; }
