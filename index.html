@@ -37,42 +37,33 @@
 
   <!-- HOME TAB -->
   <main id="tab-home" class="container">
-    <!-- Hero Showcase Box -->
     <section class="hero-box">
       <div class="hero-grid">
-        
-        <!-- Left Feature: Booster Box -->
         <div class="side-feature">
           <div class="mock-box booster">📦</div>
           <h3>Zeronium Booster Box</h3>
           <button class="btn-orange" onclick="handleAction('booster')">Sign in to open</button>
         </div>
 
-        <!-- Center Feature: Pack Carousel & Odds Gauge -->
         <div class="center-feature">
           <div class="carousel">
             <button class="arrow" onclick="changePack(-1)">&#10094;</button>
-            
             <div class="pack-card side-pack" id="prev-pack">
               <div class="pack-art retired">📁</div>
               <p>Retired packs</p>
             </div>
-
             <div class="pack-card active-pack" id="active-pack">
               <div class="pack-art" id="pack-icon">😈</div>
               <h2 id="pack-title">5,000 Discord Members!</h2>
               <span id="pack-sub">FREE • 10 CARDS</span>
             </div>
-
             <div class="pack-card side-pack" id="next-pack">
               <div class="pack-art demon">👹</div>
               <p>Demon Pack</p>
             </div>
-
             <button class="arrow" onclick="changePack(1)">&#10095;</button>
           </div>
 
-          <!-- Pack Info & Semi-Circle Odds Arc -->
           <div class="pack-details">
             <div class="pack-text">
               <h2 id="detail-title">5,000 Discord Members!</h2>
@@ -92,20 +83,18 @@
           <button id="main-open-btn" class="btn-orange large" onclick="handleAction('pack')">Sign in to open</button>
         </div>
 
-        <!-- Right Feature: Trade In -->
         <div class="side-feature">
           <div class="mock-box trade">⭐</div>
           <h3>Trade In</h3>
           <button id="trade-btn" class="btn-dark" onclick="handleAction('trade')">Sign in to trade</button>
         </div>
-
       </div>
     </section>
 
     <!-- Pull Results Overlay -->
     <section id="pull-results-box" class="results-section hidden">
       <div class="results-header">
-        <h2>Pack Opened!</h2>
+        <h2>Pack Opened! (Click any card to inspect)</h2>
         <button class="btn-dark" onclick="document.getElementById('pull-results-box').classList.add('hidden')">Close</button>
       </div>
       <div id="pull-cards" class="cards-row"></div>
@@ -114,7 +103,7 @@
     <!-- Signed / Featured Cards Row -->
     <section class="signed-section">
       <div class="section-header">
-        <h3>Signed</h3>
+        <h3>Signed (Click to inspect)</h3>
         <span>108 left</span>
       </div>
       <div class="cards-row" id="featured-row"></div>
@@ -124,13 +113,13 @@
   <!-- COLLECTION TAB -->
   <main id="tab-collection" class="container hidden">
     <div class="section-header">
-      <h2>Your Card Collection</h2>
+      <h2>Your Card Collection <span style="font-size:13px; color:#9ca3af; font-weight:normal;">(Click any card to inspect)</span></h2>
       <button class="btn-orange" onclick="addFreeGems()">+1600 Free Gems</button>
     </div>
     <div id="inventory-grid" class="cards-row wrap"></div>
   </main>
 
-  <!-- PLACEHOLDER TABS (Trades / Market / Leaderboard) -->
+  <!-- PLACEHOLDER TABS -->
   <main id="tab-placeholder" class="container hidden">
     <div class="hero-box" style="text-align:center; padding: 60px 20px;">
       <h2 id="placeholder-title">Market</h2>
@@ -144,17 +133,87 @@
       <span class="close-modal" onclick="closeAuthModal()">&times;</span>
       <h2 id="modal-title">Sign in to GD Gacha</h2>
       <p id="modal-subtitle">Save your cards, gems, and opened packs.</p>
-      
       <form onsubmit="submitAuth(event)">
         <input type="text" id="auth-username" placeholder="Username" required minlength="3">
         <input type="password" id="auth-password" placeholder="Password" required minlength="4">
         <button type="submit" class="btn-orange full" id="modal-submit">Sign In</button>
       </form>
-
       <p class="toggle-auth">
         <span id="toggle-text">Don't have an account?</span>
         <a href="#" onclick="toggleAuthMode(event)" id="toggle-link">Sign up</a>
       </p>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CARD INSPECTOR MODAL (Matches Screenshot) -->
+  <div id="inspect-modal" class="inspect-backdrop hidden" onclick="closeInspectModal(event)">
+    <div class="inspect-layout" onclick="event.stopPropagation()">
+      <button class="inspect-close" onclick="closeInspectModal()">&times;</button>
+
+      <!-- Left: Large Glowing Trading Card -->
+      <div class="inspect-left">
+        <div id="inspect-card-frame" class="showcase-card special-glow">
+          <img id="inspect-bg-img" src="" alt="Level Background" class="showcase-bg">
+          <div class="showcase-overlay"></div>
+          <div class="showcase-content">
+            <div class="showcase-info">
+              <h1 id="inspect-title">Silent Clubstep II</h1>
+              <p class="showcase-song">♪ <span id="inspect-song">Clubstep</span></p>
+              <p class="showcase-creator"><span id="inspect-creator">TheRealSailent</span> • <span id="inspect-date">Mar 2022</span></p>
+              
+              <div class="showcase-stats">
+                <div><span class="stat-icon">🏆</span> <span id="inspect-downloads">8.8K</span></div>
+                <div><span class="stat-icon">⚡</span> <span id="inspect-points">556.5K</span></div>
+                <div class="serial-line"><span class="serial-badge">!</span> <strong id="inspect-serial">UNV 0001</strong> • <span id="inspect-variant-label">Special</span></div>
+                <div class="series-line" id="inspect-series">Series 2</div>
+              </div>
+            </div>
+
+            <div class="showcase-stars" id="inspect-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Metadata, Variants & Actions -->
+      <div class="inspect-right">
+        <div class="meta-header">
+          <p class="meta-top"><strong id="meta-variant">Special</strong> • <span id="meta-series">Series 2</span> • <span id="meta-odds">1 in 2.1M</span> • <span id="meta-pts">134.2K pts</span></p>
+          <p class="meta-owned" id="meta-owned-status">Owned (1 copy)</p>
+        </div>
+
+        <div class="variant-section">
+          <p class="versions-count" id="meta-versions">1/3 versions owned</p>
+          <div class="variant-pills">
+            <button class="pill-btn" onclick="selectVariant('Holo', this)">Holo</button>
+            <button class="pill-btn" onclick="selectVariant('Full art', this)">Full art</button>
+            <button class="pill-btn active" onclick="selectVariant('Special', this)">✓ Special</button>
+          </div>
+          <div class="variant-dots">
+            <span></span><span></span><span></span><span></span><span class="active"></span>
+          </div>
+        </div>
+
+        <div class="action-buttons-row">
+          <button class="inspect-action-btn" onclick="copyCardShare()">Share</button>
+          <button class="inspect-action-btn" id="play-song-btn" onclick="toggleSongPreview()">Play song</button>
+          <button class="inspect-action-btn" onclick="alert('Showcase view toggled!')">Showcase ↗</button>
+        </div>
+
+        <div class="gdbrowser-row">
+          <a id="gdbrowser-link" href="https://gdbrowser.com" target="_blank" class="inspect-action-btn full-width">GDBrowser ↗</a>
+        </div>
+
+        <div class="auctions-panel">
+          <div class="auctions-header">
+            <span>Buy</span>
+            <small>No sales yet</small>
+          </div>
+          <div class="auctions-empty">No auctions</div>
+        </div>
+      </div>
+
     </div>
   </div>
 
