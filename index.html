@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Gacha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Gacha Simulator</h1>
+  <p>Gems: <span id="gems">1600</span> | Pity: <span id="pity">0</span>/50</p>
+  
+  <button onclick="pull(1)">1x Pull (160 Gems)</button>
+  <button onclick="pull(10)">10x Pull (1600 Gems)</button>
+  <button onclick="addGems()">+1600 Free Gems</button>
+
+  <div id="results"></div>
+  <h2>Inventory</h2>
+  <div id="inventory"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
