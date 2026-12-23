@@ -1,4 +1,3 @@
-// Generates a unique Geometry Dash level screenshot SVG for each level
 function makeGDArt(primary, secondary, shapeType) {
   let shapes = "";
   if (shapeType === "matrix") {
@@ -16,8 +15,6 @@ function makeGDArt(primary, secondary, shapeType) {
       <polygon points="150,290 175,230 200,290" fill="#000" stroke="#4ade80" stroke-width="3"/>
       <polygon points="200,290 225,230 250,290" fill="#000" stroke="#4ade80" stroke-width="3"/>
       <rect x="75" y="235" width="52" height="52" fill="#22c55e" stroke="#fff" stroke-width="3"/>
-      <rect x="87" y="248" width="10" height="10" fill="#000"/>
-      <rect x="107" y="248" width="10" height="10" fill="#000"/>
     `;
   } else if (shapeType === "spikes") {
     shapes = `
@@ -26,80 +23,73 @@ function makeGDArt(primary, secondary, shapeType) {
       <polygon points="80,310 110,240 140,310" fill="#111" stroke="#fff" stroke-width="3"/>
       <polygon points="140,310 170,240 200,310" fill="#111" stroke="#fff" stroke-width="3"/>
       <polygon points="200,310 230,240 260,310" fill="#111" stroke="#fff" stroke-width="3"/>
-      <polygon points="260,310 290,240 320,310" fill="#111" stroke="#fff" stroke-width="3"/>
       <line x1="0" y1="312" x2="400" y2="312" stroke="#fff" stroke-width="4"/>
-    `;
-  } else if (shapeType === "portal") {
-    shapes = `
-      <rect width="400" height="550" fill="${primary}"/>
-      <ellipse cx="230" cy="210" rx="45" ry="110" fill="none" stroke="${secondary}" stroke-width="14"/>
-      <ellipse cx="230" cy="210" rx="25" ry="85" fill="none" stroke="#fff" stroke-width="4"/>
-      <polygon points="100,220 155,195 155,245" fill="${secondary}" stroke="#fff" stroke-width="3"/>
-      <line x1="40" y1="220" x2="95" y2="220" stroke="#fff" stroke-width="5" stroke-dasharray="10,8"/>
     `;
   } else {
     shapes = `
       <rect width="400" height="550" fill="${primary}"/>
-      <rect x="60" y="130" width="90" height="90" transform="rotate(15 105 175)" fill="none" stroke="${secondary}" stroke-width="6"/>
-      <rect x="210" y="160" width="110" height="110" transform="rotate(-12 265 215)" fill="none" stroke="#fff" stroke-width="4" opacity="0.6"/>
+      <ellipse cx="230" cy="210" rx="45" ry="110" fill="none" stroke="${secondary}" stroke-width="14"/>
       <circle cx="200" cy="210" r="35" fill="${secondary}"/>
     `;
   }
-  const svg = `<svg xmlns="http://w3.org" viewBox="0 0 400 550">${shapes}</svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 400 550">${shapes}</svg>`);
 }
 
-// Pack Data
 const packs = [
   { title: "5,000 Discord Members!", sub: "FREE • 10 CARDS", desc: "10 cards • Free, one time", rate: "30%", cost: 0, count: 10, icon: "😈", theme: "" },
   { title: "Demon Pack", sub: "800 GEMS • 5 CARDS", desc: "5 cards • High Demon drop rate", rate: "45%", cost: 800, count: 5, icon: "👹", theme: "demon-theme" },
   { title: "Zeronium Booster", sub: "1600 GEMS • 10 CARDS", desc: "10 cards • Guaranteed Epic+", rate: "60%", cost: 1600, count: 10, icon: "📦", theme: "" }
 ];
 
-// Geometry Dash Level Card Pool
 const cardPool = [
   {
-    id: 1, levelId: "78912345", name: "Silent Clubstep II", rarity: "Extreme", left: "1/10 left",
-    song: "Clubstep", creator: "TheRealSailent", date: "Mar 2022", downloads: "8.8K", points: "556.5K",
-    serial: "UNV 0001", series: "Series 2", odds: "1 in 2.1M", pts: "134.2K pts", stars: 5, rate: 0.05,
-    image: makeGDArt("#041508", "#22c55e", "matrix")
+    id: 1, levelId: "78614226", name: "Silent Clubstep II", rarity: "Extreme", left: "1/10 left",
+    song: "DJ-Nate - Clubstep", ytSongId: "5Epc1Beme90", creator: "TheRealSailent", date: "Mar 2022",
+    downloads: "8.8K", points: "556.5K", serial: "UNV 0001", series: "Series 2", odds: "1 in 2.1M",
+    pts: "134.2K pts", stars: 5, rate: 0.05, image: "images/silent-clubstep-ii.png",
+    fallback: makeGDArt("#041508", "#22c55e", "matrix")
   },
   {
-    id: 2, levelId: "44521980", name: "Persistence", rarity: "Extreme", left: "1/25 left",
-    song: "At the Speed of Light", creator: "Zeronium", date: "Aug 2021", downloads: "142K", points: "410.2K",
-    serial: "UNV 0014", series: "Series 1", odds: "1 in 850K", pts: "98.5K pts", stars: 5, rate: 0.10,
-    image: makeGDArt("#3b0722", "#ec4899", "spikes")
+    id: 2, levelId: "58415229", name: "Persistence", rarity: "Extreme", left: "1/25 left",
+    song: "Dimrain47 - At the Speed of Light", ytSongId: "1Zrq8FiKS6A", creator: "Zeronium", date: "Aug 2021",
+    downloads: "142K", points: "410.2K", serial: "UNV 0014", series: "Series 1", odds: "1 in 850K",
+    pts: "98.5K pts", stars: 5, rate: 0.10, image: "images/persistence.png",
+    fallback: makeGDArt("#3b0722", "#ec4899", "spikes")
   },
   {
     id: 3, levelId: "91044312", name: "Thinking Space II", rarity: "Extreme", left: "1/15 left",
-    song: "Creo - Dimension", creator: "Hideki", date: "Nov 2023", downloads: "64.1K", points: "490.0K",
-    serial: "UNV 0007", series: "Series 2", odds: "1 in 1.4M", pts: "112.0K pts", stars: 5, rate: 0.10,
-    image: makeGDArt("#170b3b", "#8b5cf6", "portal")
+    song: "Creo - Dimension", ytSongId: "MrD05HVGVIQ", creator: "Hideki", date: "Nov 2023",
+    downloads: "64.1K", points: "490.0K", serial: "UNV 0007", series: "Series 2", odds: "1 in 1.4M",
+    pts: "112.0K pts", stars: 5, rate: 0.10, image: "images/thinking-space-ii.png",
+    fallback: makeGDArt("#170b3b", "#8b5cf6", "portal")
   },
   {
     id: 4, levelId: "65320194", name: "Valheim", rarity: "Insane", left: "1/25 left",
-    song: "F-777 - Deadlocked", creator: "Riot", date: "Jan 2022", downloads: "215K", points: "280.4K",
-    serial: "UNV 0032", series: "Series 1", odds: "1 in 420K", pts: "64.8K pts", stars: 4, rate: 0.20,
-    image: makeGDArt("#240b36", "#d946ef", "blocks")
+    song: "F-777 - Deadlocked", ytSongId: "I2mK-Ql9r1Y", creator: "Riot", date: "Jan 2022",
+    downloads: "215K", points: "280.4K", serial: "UNV 0032", series: "Series 1", odds: "1 in 420K",
+    pts: "64.8K pts", stars: 4, rate: 0.20, image: "images/valheim.png",
+    fallback: makeGDArt("#240b36", "#d946ef", "portal")
   },
   {
     id: 5, levelId: "51209843", name: "Destruction", rarity: "Insane", left: "84/500 left",
-    song: "Waterflame - Endgame", creator: "Cyclic", date: "May 2020", downloads: "530K", points: "195.0K",
-    serial: "UNV 0108", series: "Series 1", odds: "1 in 150K", pts: "41.2K pts", stars: 4, rate: 0.25,
-    image: makeGDArt("#3b0a0a", "#ef4444", "spikes")
+    song: "Waterflame - Endgame", ytSongId: "N2307381814", creator: "Cyclic", date: "May 2020",
+    downloads: "530K", points: "195.0K", serial: "UNV 0108", series: "Series 1", odds: "1 in 150K",
+    pts: "41.2K pts", stars: 4, rate: 0.25, image: "images/destruction.png",
+    fallback: makeGDArt("#3b0a0a", "#ef4444", "spikes")
   },
   {
     id: 6, levelId: "33891204", name: "Dark Matter", rarity: "Hard", left: "4/20 left",
-    song: "Xtrullor - Supernova", creator: "KrmaL", date: "Sep 2019", downloads: "890K", points: "120.8K",
-    serial: "UNV 0219", series: "Series 1", odds: "1 in 50K", pts: "22.4K pts", stars: 3, rate: 0.30,
-    image: makeGDArt("#09192f", "#38bdf8", "portal")
+    song: "Xtrullor - Supernova", ytSongId: "963506154", creator: "KrmaL", date: "Sep 2019",
+    downloads: "890K", points: "120.8K", serial: "UNV 0219", series: "Series 1", odds: "1 in 50K",
+    pts: "22.4K pts", stars: 3, rate: 0.30, image: "images/dark-matter.png",
+    fallback: makeGDArt("#09192f", "#38bdf8", "portal")
   }
 ];
-
 let currentPackIndex = 0;
 let isSignUpMode = false;
 let currentUser = localStorage.getItem("gd_currentUser") || null;
 let inspectedCard = null;
+let isPlayingSong = false;
 
 function getUsers() {
   return JSON.parse(localStorage.getItem("gd_users")) || {};
@@ -116,7 +106,9 @@ function renderFeatured() {
   const row = document.getElementById("featured-row");
   row.innerHTML = cardPool.map(card => `
     <div class="gd-card ${card.rarity}" onclick="openInspectModal(${card.id})">
-      <div class="card-banner"><img src="${card.image}" alt="${card.name}"></div>
+      <div class="card-banner">
+        <img src="${card.image}" onerror="this.onerror=null;this.src='${card.fallback}';" alt="${card.name}">
+      </div>
       <div>
         <div class="card-title">${card.name}</div>
         <div class="card-sub">${card.left} • ${card.rarity}</div>
@@ -129,8 +121,15 @@ function renderFeatured() {
 function openInspectModal(cardId) {
   const card = cardPool.find(c => c.id === cardId) || cardPool[0];
   inspectedCard = card;
+  stopSongPreview();
 
-  document.getElementById("inspect-bg-img").src = card.image;
+  const bgImg = document.getElementById("inspect-bg-img");
+  bgImg.onerror = function() {
+    this.onerror = null;
+    this.src = card.fallback;
+  };
+  bgImg.src = card.image;
+
   document.getElementById("inspect-title").innerText = card.name;
   document.getElementById("inspect-song").innerText = card.song;
   document.getElementById("inspect-creator").innerText = card.creator;
@@ -147,7 +146,10 @@ function openInspectModal(cardId) {
   document.getElementById("meta-series").innerText = card.series;
   document.getElementById("meta-odds").innerText = card.odds;
   document.getElementById("meta-pts").innerText = card.pts;
+
   document.getElementById("gdbrowser-link").href = `https://gdbrowser.com{card.levelId}`;
+  const ytQuery = encodeURIComponent(`Geometry Dash ${card.name} by ${card.creator} showcase`);
+  document.getElementById("showcase-link").href = `https://youtube.com{ytQuery}`;
 
   let ownedCount = 0;
   if (currentUser) {
@@ -165,6 +167,7 @@ function openInspectModal(cardId) {
 
 function closeInspectModal(e) {
   if (!e || e.target.id === "inspect-modal") {
+    stopSongPreview();
     document.getElementById("inspect-modal").classList.add("hidden");
   }
 }
@@ -190,15 +193,39 @@ function selectVariant(variantName, btnEl) {
 
 function copyCardShare() {
   if (!inspectedCard) return;
-  navigator.clipboard?.writeText(`${window.location.origin} - ${inspectedCard.name} (${inspectedCard.serial})`);
-  alert(`Copied share link for ${inspectedCard.name}!`);
+  const shareUrl = `${window.location.origin}${window.location.pathname}?card=${inspectedCard.id}`;
+  navigator.clipboard?.writeText(shareUrl);
+  const btn = document.getElementById("share-btn");
+  btn.innerText = "✓ Copied!";
+  setTimeout(() => { btn.innerText = "Share"; }, 2000);
 }
 
 function toggleSongPreview() {
   if (!inspectedCard) return;
-  alert(`♪ Now previewing Newgrounds track: "${inspectedCard.song}"`);
+  const playerBox = document.getElementById("audio-player-box");
+  const iframe = document.getElementById("song-iframe");
+  const btn = document.getElementById("play-song-btn");
+
+  if (isPlayingSong) {
+    stopSongPreview();
+  } else {
+    isPlayingSong = true;
+    btn.innerText = "⏹ Stop song";
+    document.getElementById("now-playing-text").innerText = `♪ Playing: ${inspectedCard.song}`;
+    playerBox.classList.remove("hidden");
+    iframe.src = `https://youtube.com{inspectedCard.ytSongId}?autoplay=1`;
+  }
 }
-// Carousel Switching
+
+function stopSongPreview() {
+  isPlayingSong = false;
+  const playerBox = document.getElementById("audio-player-box");
+  const iframe = document.getElementById("song-iframe");
+  const btn = document.getElementById("play-song-btn");
+  if (playerBox) playerBox.classList.add("hidden");
+  if (iframe) iframe.src = "";
+  if (btn) btn.innerText = "▶ Play song";
+}
 function changePack(dir) {
   currentPackIndex = (currentPackIndex + dir + packs.length) % packs.length;
   const p = packs[currentPackIndex];
@@ -220,7 +247,6 @@ function changePack(dir) {
   updateUI();
 }
 
-// Navigation Tabs
 function switchTab(tabName, el) {
   document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
   if (el) el.classList.add("active");
@@ -239,7 +265,6 @@ function switchTab(tabName, el) {
   }
 }
 
-// Auth Modal Controls
 function openAuthModal() {
   if (currentUser) {
     if (confirm(`Signed in as ${currentUser}. Sign out?`)) {
@@ -287,7 +312,6 @@ function submitAuth(e) {
   updateUI();
 }
 
-// Update UI Based on Sign-in State
 function updateUI() {
   const authBtn = document.getElementById("auth-btn");
   const gemDisplay = document.getElementById("gem-display");
@@ -309,11 +333,15 @@ function updateUI() {
     document.getElementById("inventory-grid").innerHTML = user.collection.length
       ? user.collection.map(c => {
           const fullData = cardPool.find(item => item.name === c.name) || cardPool[0];
-          return `<div class="gd-card ${fullData.rarity}" onclick="openInspectModal(${fullData.id})">
-            <div class="card-banner"><img src="${fullData.image}" alt="${fullData.name}"></div>
-            <div class="card-title">${fullData.name}</div>
-            <div class="card-sub">${fullData.rarity} • Click to inspect</div>
-          </div>`;
+          return `
+            <div class="gd-card ${fullData.rarity}" onclick="openInspectModal(${fullData.id})">
+              <div class="card-banner">
+                <img src="${fullData.image}" onerror="this.onerror=null;this.src='${fullData.fallback}';" alt="${fullData.name}">
+              </div>
+              <div class="card-title">${fullData.name}</div>
+              <div class="card-sub">${fullData.rarity} • Click to inspect</div>
+            </div>
+          `;
         }).join("")
       : "<p style='color:#9ca3af'>No cards yet. Open a pack on the Home tab!</p>";
   } else {
@@ -326,7 +354,6 @@ function updateUI() {
   }
 }
 
-// Pack Opening & Actions
 function handleAction(type) {
   if (!currentUser) return openAuthModal();
   const user = getUsers()[currentUser];
@@ -373,7 +400,9 @@ function handleAction(type) {
   resultsBox.classList.remove("hidden");
   document.getElementById("pull-cards").innerHTML = pulled.map(c => `
     <div class="gd-card ${c.rarity}" onclick="openInspectModal(${c.id})">
-      <div class="card-banner"><img src="${c.image}" alt="${c.name}"></div>
+      <div class="card-banner">
+        <img src="${c.image}" onerror="this.onerror=null;this.src='${c.fallback}';" alt="${c.name}">
+      </div>
       <div class="card-title">${c.name}</div>
       <div class="card-sub">${c.rarity}</div>
     </div>
@@ -385,6 +414,11 @@ function addFreeGems() {
   const user = getUsers()[currentUser];
   user.gems += 1600;
   saveUser(user);
+}
+
+const sharedCardId = new URLSearchParams(window.location.search).get("card");
+if (sharedCardId) {
+  openInspectModal(Number(sharedCardId));
 }
 
 renderFeatured();
