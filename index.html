@@ -2,20 +2,161 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Mini Gacha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GD Gacha</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Gacha Simulator</h1>
-  <p>Gems: <span id="gems">1600</span> | Pity: <span id="pity">0</span>/50</p>
-  
-  <button onclick="pull(1)">1x Pull (160 Gems)</button>
-  <button onclick="pull(10)">10x Pull (1600 Gems)</button>
-  <button onclick="addGems()">+1600 Free Gems</button>
 
-  <div id="results"></div>
-  <h2>Inventory</h2>
-  <div id="inventory"></div>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo-box">GD</div>
+      <span class="site-title">Gacha</span>
+      <div class="social-icons">
+        <span title="Discord">💬</span>
+        <span title="X">𝕏</span>
+        <span title="YouTube">▶️</span>
+        <span title="Patreon">🅿️</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#" class="nav-btn active" onclick="switchTab('home', this)">Home</a>
+      <a href="#" class="nav-btn" onclick="switchTab('collection', this)">Collection (<span id="col-count">0</span>)</a>
+      <a href="#" class="nav-btn" onclick="switchTab('trades', this)">Trades</a>
+      <a href="#" class="nav-btn" onclick="switchTab('market', this)">Market</a>
+      <a href="#" class="nav-btn" onclick="switchTab('leaderboard', this)">Leaderboard</a>
+    </nav>
+
+    <div class="nav-right">
+      <span id="gem-display" class="gem-badge hidden">💎 <span id="gems">1600</span></span>
+      <button id="auth-btn" class="sign-in-nav" onclick="openAuthModal()">👤 Sign in</button>
+    </div>
+  </header>
+
+  <!-- HOME TAB -->
+  <main id="tab-home" class="container">
+    <!-- Hero Showcase Box -->
+    <section class="hero-box">
+      <div class="hero-grid">
+        
+        <!-- Left Feature: Booster Box -->
+        <div class="side-feature">
+          <div class="mock-box booster">📦</div>
+          <h3>Zeronium Booster Box</h3>
+          <button class="btn-orange" onclick="handleAction('booster')">Sign in to open</button>
+        </div>
+
+        <!-- Center Feature: Pack Carousel & Odds Gauge -->
+        <div class="center-feature">
+          <div class="carousel">
+            <button class="arrow" onclick="changePack(-1)">&#10094;</button>
+            
+            <div class="pack-card side-pack" id="prev-pack">
+              <div class="pack-art retired">📁</div>
+              <p>Retired packs</p>
+            </div>
+
+            <div class="pack-card active-pack" id="active-pack">
+              <div class="pack-art" id="pack-icon">😈</div>
+              <h2 id="pack-title">5,000 Discord Members!</h2>
+              <span id="pack-sub">FREE • 10 CARDS</span>
+            </div>
+
+            <div class="pack-card side-pack" id="next-pack">
+              <div class="pack-art demon">👹</div>
+              <p>Demon Pack</p>
+            </div>
+
+            <button class="arrow" onclick="changePack(1)">&#10095;</button>
+          </div>
+
+          <!-- Pack Info & Semi-Circle Odds Arc -->
+          <div class="pack-details">
+            <div class="pack-text">
+              <h2 id="detail-title">5,000 Discord Members!</h2>
+              <p id="detail-desc">10 cards • Free, one time</p>
+              <a href="#" onclick="switchTab('collection', document.querySelectorAll('.nav-btn')[1])">See all cards &gt;</a>
+            </div>
+
+            <div class="odds-gauge">
+              <div class="gauge-arc"></div>
+              <div class="gauge-text">
+                <span class="rarity-label">≥ EPIC ★</span>
+                <strong id="detail-rate">30%</strong>
+              </div>
+            </div>
+          </div>
+
+          <button id="main-open-btn" class="btn-orange large" onclick="handleAction('pack')">Sign in to open</button>
+        </div>
+
+        <!-- Right Feature: Trade In -->
+        <div class="side-feature">
+          <div class="mock-box trade">⭐</div>
+          <h3>Trade In</h3>
+          <button id="trade-btn" class="btn-dark" onclick="handleAction('trade')">Sign in to trade</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pull Results Overlay -->
+    <section id="pull-results-box" class="results-section hidden">
+      <div class="results-header">
+        <h2>Pack Opened!</h2>
+        <button class="btn-dark" onclick="document.getElementById('pull-results-box').classList.add('hidden')">Close</button>
+      </div>
+      <div id="pull-cards" class="cards-row"></div>
+    </section>
+
+    <!-- Signed / Featured Cards Row -->
+    <section class="signed-section">
+      <div class="section-header">
+        <h3>Signed</h3>
+        <span>108 left</span>
+      </div>
+      <div class="cards-row" id="featured-row"></div>
+    </section>
+  </main>
+
+  <!-- COLLECTION TAB -->
+  <main id="tab-collection" class="container hidden">
+    <div class="section-header">
+      <h2>Your Card Collection</h2>
+      <button class="btn-orange" onclick="addFreeGems()">+1600 Free Gems</button>
+    </div>
+    <div id="inventory-grid" class="cards-row wrap"></div>
+  </main>
+
+  <!-- PLACEHOLDER TABS (Trades / Market / Leaderboard) -->
+  <main id="tab-placeholder" class="container hidden">
+    <div class="hero-box" style="text-align:center; padding: 60px 20px;">
+      <h2 id="placeholder-title">Market</h2>
+      <p style="color:#9ca3af; margin-top:10px;">Community features unlock once connected to a backend database.</p>
+    </div>
+  </main>
+
+  <!-- SIGN IN / SIGN UP MODAL -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+      <h2 id="modal-title">Sign in to GD Gacha</h2>
+      <p id="modal-subtitle">Save your cards, gems, and opened packs.</p>
+      
+      <form onsubmit="submitAuth(event)">
+        <input type="text" id="auth-username" placeholder="Username" required minlength="3">
+        <input type="password" id="auth-password" placeholder="Password" required minlength="4">
+        <button type="submit" class="btn-orange full" id="modal-submit">Sign In</button>
+      </form>
+
+      <p class="toggle-auth">
+        <span id="toggle-text">Don't have an account?</span>
+        <a href="#" onclick="toggleAuthMode(event)" id="toggle-link">Sign up</a>
+      </p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
